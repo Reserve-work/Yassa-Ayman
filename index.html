@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f0f12">
+    <meta name="description" content="Frontend Developer portfolio of Yassa Ayman. Crafting modern, responsive web experiences with clean code and pixel-perfect design." />
+    <title>Yassa Ayman | Frontend Developer</title>
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>👨‍💻</text></svg>">
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom colors and styles -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              dark: {
+                bg: '#0f0f12',
+                card: '#1a1a1f',
+              },
+              accent: {
+                brown: '#c6a27e',
+                purple: '#8b5cf6',
+                blue: '#38bdf8',
+              }
+            },
+            fontFamily: {
+              'sans': ['Inter', 'system-ui', 'sans-serif'],
+              'mono': ['JetBrains Mono', 'monospace'],
+            },
+            animation: {
+              'float': 'float 6s ease-in-out infinite',
+              'glow': 'glow 2s ease-in-out infinite alternate',
+              'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0)' },
+                '50%': { transform: 'translateY(-20px)' },
+              },
+              glow: {
+                'from': { boxShadow: '0 0 20px rgba(139, 92, 246, 0.5)' },
+                'to': { boxShadow: '0 0 30px rgba(139, 92, 246, 0.8)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background-color: #0f0f12;
+        color: #f8f8f8;
+        font-family: 'Inter', sans-serif;
+        overflow-x: hidden;
+      }
+      .glass-card {
+        background: rgba(26, 26, 31, 0.7);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .gradient-text {
+        background: linear-gradient(90deg, #c6a27e, #8b5cf6, #38bdf8);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .gradient-border {
+        position: relative;
+        border: 2px solid transparent;
+        background: linear-gradient(#0f0f12, #0f0f12) padding-box,
+                    linear-gradient(90deg, #c6a27e, #8b5cf6, #38bdf8) border-box;
+      }
+      .skill-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      }
+      .project-card {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .project-card:hover {
+        transform: translateY(-15px) scale(1.02);
+      }
+      .btn-primary {
+        background: linear-gradient(90deg, #8b5cf6, #38bdf8);
+        color: white;
+        transition: all 0.3s ease;
+      }
+      .btn-primary:hover {
+        background: linear-gradient(90deg, #7c3aed, #0ea5e9);
+        box-shadow: 0 10px 25px rgba(139, 92, 246, 0.4);
+      }
+      .btn-secondary {
+        background: transparent;
+        border: 2px solid #c6a27e;
+        color: #c6a27e;
+      }
+      .btn-secondary:hover {
+        background: #c6a27e;
+        color: #0f0f12;
+      }
+      .back-to-top {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(90deg, #8b5cf6, #38bdf8);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 1000;
+      }
+      .back-to-top.active {
+        opacity: 1;
+        visibility: visible;
+      }
+      section {
+        padding-top: 100px;
+        padding-bottom: 100px;
+      }
+      .hero-height {
+        min-height: 100vh;
+      }
+      @media (max-width: 768px) {
+        .hero-height {
+          min-height: 90vh;
+        }
+        section {
+          padding-top: 60px;
+          padding-bottom: 60px;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-dark-bg text-gray-200">
+    <!-- Back to Top Button -->
+    <div id="backToTop" class="back-to-top">
+      <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass-card py-4">
+      <div class="container mx-auto px-6 flex justify-between items-center">
+        <a href="#" class="text-2xl font-bold gradient-text">Yassa</a>
+        <div class="hidden md:flex space-x-8">
+          <a href="#home" class="hover:text-accent-blue transition">Home</a>
+          <a href="#about" class="hover:text-accent-blue transition">About</a>
+          <a href="#skills" class="hover:text-accent-blue transition">Skills</a>
+          <a href="#projects" class="hover:text-accent-blue transition">Projects</a>
+          <a href="#contact" class="hover:text-accent-blue transition">Contact</a>
+        </div>
+        <div class="md:hidden">
+          <button id="menuToggle" class="text-2xl">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="md:hidden absolute top-full left-0 w-full glass-card py-4 hidden">
+        <div class="container mx-auto px-6 flex flex-col space-y-4">
+          <a href="#home" class="py-2 hover:text-accent-blue transition">Home</a>
+          <a href="#about" class="py-2 hover:text-accent-blue transition">About</a>
+          <a href="#skills" class="py-2 hover:text-accent-blue transition">Skills</a>
+          <a href="#projects" class="py-2 hover:text-accent-blue transition">Projects</a>
+          <a href="#contact" class="py-2 hover:text-accent-blue transition">Contact</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-height flex items-center">
+      <div class="container mx-auto px-6">
+        <div class="flex flex-col md:flex-row items-center justify-between">
+          <div class="md:w-1/2 mb-12 md:mb-0">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6">
+              Hi, I'm <span class="gradient-text">Yassa</span> — <br>
+              <span class="text-white">Frontend Developer</span>
+            </h1>
+            <p class="text-xl text-gray-400 mb-10 max-w-2xl">
+              Crafting modern, responsive web experiences with clean code and pixel-perfect design. Passionate about turning ideas into interactive digital solutions.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <a href="#projects" class="btn-primary px-8 py-4 rounded-full font-semibold text-lg">View Projects</a>
+              <a href="#contact" class="btn-secondary px-8 py-4 rounded-full font-semibold text-lg">Contact Me</a>
+            </div>
+          </div>
+          <div class="md:w-1/2 flex justify-center">
+            <div class="relative">
+              <div class="w-80 h-80 rounded-full overflow-hidden border-4 border-accent-purple/20 shadow-2xl">
+                <img src="img/Yassa Ayman.jpeg" 
+                     alt="Yassa Ayman" 
+                     class="w-full h-full object-cover">
+              </div>
+              <div class="absolute -top-6 -right-6 w-32 h-32 bg-accent-blue/10 rounded-full blur-xl animate-pulse-slow"></div>
+              <div class="absolute -bottom-6 -left-6 w-32 h-32 bg-accent-purple/10 rounded-full blur-xl animate-pulse-slow"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20">
+      <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold mb-12 text-center">About <span class="gradient-text">Me</span></h2>
+        <div class="flex flex-col md:flex-row items-center gap-12">
+          <div class="md:w-1/3 flex justify-center">
+            <div class="w-64 h-64 rounded-full overflow-hidden border-4 border-accent-brown/30 shadow-2xl">
+              <img src="img/Yassa Ayman.jpeg" 
+                    alt="Yassa Ayman"
+                   class="w-full h-full object-cover">
+            </div>
+          </div>
+          <div class="md:w-2/3">
+            <h3 class="text-3xl font-bold mb-6">Passionate Frontend Developer</h3>
+            <p class="text-lg text-gray-300 mb-6">
+              I'm Yassa Ayman, a frontend developer with a passion for building beautiful, functional, and user‑focused web applications. I love turning complex problems into simple, intuitive designs.
+            </p>
+            <p class="text-lg text-gray-300 mb-6">
+              My expertise lies in modern frontend technologies like React, Vue.js, and Tailwind CSS, but I'm always eager to learn new tools and frameworks. I believe in writing clean, maintainable code and paying attention to the smallest details.
+            </p>
+            <p class="text-lg text-gray-300">
+              When I'm not coding, I enjoy exploring new UI/UX trends, contributing to open‑source projects, and sharing knowledge with the developer community.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 bg-dark-card/50">
+      <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold mb-12 text-center">My <span class="gradient-text">Skills</span></h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Skill Card 1 -->
+          <div class="skill-card glass-card p-8 rounded-2xl transition-all duration-300 hover:border-accent-purple/30 border border-gray-800">
+            <div class="text-5xl text-accent-purple mb-6">
+              <i class="fab fa-html5"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">HTML</h3>
+            <p class="text-gray-400">Semantic markup, accessibility, and modern HTML5 features.</p>
+            <div class="mt-6 h-2 bg-gray-800 rounded-full overflow-hidden">
+              <div class="h-full bg-accent-purple rounded-full" style="width: 95%"></div>
+            </div>
+          </div>
+          <!-- Skill Card 2 -->
+          <div class="skill-card glass-card p-8 rounded-2xl transition-all duration-300 hover:border-accent-blue/30 border border-gray-800">
+            <div class="text-5xl text-accent-blue mb-6">
+              <i class="fab fa-css3-alt"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">CSS</h3>
+            <p class="text-gray-400">Advanced styling, animations, Flexbox, Grid, and responsive design.</p>
+            <div class="mt-6 h-2 bg-gray-800 rounded-full overflow-hidden">
+              <div class="h-full bg-accent-blue rounded-full" style="width: 90%"></div>
+            </div>
+          </div>
+          <!-- Skill Card 3 -->
+          <div class="skill-card glass-card p-8 rounded-2xl transition-all duration-300 hover:border-accent-brown/30 border border-gray-800">
+            <div class="text-5xl text-accent-brown mb-6">
+              <i class="fab fa-js"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">JavaScript</h3>
+            <p class="text-gray-400">ES6+, modern frameworks, DOM manipulation, and async programming.</p>
+            <div class="mt-6 h-2 bg-gray-800 rounded-full overflow-hidden">
+              <div class="h-full bg-accent-brown rounded-full" style="width: 88%"></div>
+            </div>
+          </div>
+          <!-- Skill Card 4 -->
+          <div class="skill-card glass-card p-8 rounded-2xl transition-all duration-300 hover:border-accent-purple/30 border border-gray-800">
+            <div class="text-5xl text-accent-purple mb-6">
+              <i class="fab fa-react"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Tailwind CSS</h3>
+            <p class="text-gray-400">Utility‑first CSS framework for rapid UI development and customization.</p>
+            <div class="mt-6 h-2 bg-gray-800 rounded-full overflow-hidden">
+              <div class="h-full bg-accent-purple rounded-full" style="width: 92%"></div>
+            </div>
+          </div>
+          <!-- Skill Card 5 -->
+          <div class="skill-card glass-card p-8 rounded-2xl transition-all duration-300 hover:border-accent-blue/30 border border-gray-800">
+            <div class="text-5xl text-accent-blue mb-6">
+              <i class="fas fa-mobile-alt"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Responsive Design</h3>
+            <p class="text-gray-400">Creating fluid layouts that work seamlessly across all devices and screen sizes.</p>
+            <div class="mt-6 h-2 bg-gray-800 rounded-full overflow-hidden">
+              <div class="h-full bg-accent-blue rounded-full" style="width: 94%"></div>
+            </div>
+          </div>
+          <!-- Skill Card 6 -->
+          <div class="skill-card glass-card p-8 rounded-2xl transition-all duration-300 hover:border-accent-brown/30 border border-gray-800">
+            <div class="text-5xl text-accent-brown mb-6">
+              <i class="fas fa-paint-brush"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">UI Implementation</h3>
+            <p class="text-gray-400">Translating design mockups into pixel‑perfect, interactive user interfaces.</p>
+            <div class="mt-6 h-2 bg-gray-800 rounded-full overflow-hidden">
+              <div class="h-full bg-accent-brown rounded-full" style="width: 90%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20">
+      <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold mb-12 text-center">Featured <span class="gradient-text">Projects</span></h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Project 1 -->
+          <div class="project-card glass-card rounded-2xl overflow-hidden border border-gray-800">
+            <div class="h-48 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                   alt="E‑Commerce Dashboard" 
+                   class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-bold mb-3">E‑Commerce Dashboard</h3>
+              <p class="text-gray-400 mb-6">A modern admin dashboard with real‑time analytics, order management, and responsive design.</p>
+              <div class="flex gap-4">
+                <a href="#" class="btn-primary px-6 py-3 rounded-full font-medium">Live Demo</a>
+                <a href="#" class="btn-secondary px-6 py-3 rounded-full font-medium">GitHub</a>
+              </div>
+            </div>
+          </div>
+          <!-- Project 2 -->
+          <div class="project-card glass-card rounded-2xl overflow-hidden border border-gray-800">
+            <div class="h-48 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                   alt="Fitness Tracker App" 
+                   class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-bold mb-3">Fitness Tracker App</h3>
+              <p class="text-gray-400 mb-6">A mobile‑first fitness application with workout plans, progress tracking, and social features.</p>
+              <div class="flex gap-4">
+                <a href="#" class="btn-primary px-6 py-3 rounded-full font-medium">Live Demo</a>
+                <a href="#" class="btn-secondary px-6 py-3 rounded-full font-medium">GitHub</a>
+              </div>
+            </div>
+          </div>
+          <!-- Project 3 -->
+          <div class="project-card glass-card rounded-2xl overflow-hidden border border-gray-800">
+            <div class="h-48 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                   alt="Crypto Portfolio Tracker" 
+                   class="w-full h-full object-cover transition-transform duration-500 hover:scale-110">
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-bold mb-3">Crypto Portfolio Tracker</h3>
+              <p class="text-gray-400 mb-6">Real‑time cryptocurrency portfolio tracker with interactive charts and price alerts.</p>
+              <div class="flex gap-4">
+                <a href="#" class="btn-primary px-6 py-3 rounded-full font-medium">Live Demo</a>
+                <a href="#" class="btn-secondary px-6 py-3 rounded-full font-medium">GitHub</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-dark-card/50">
+      <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold mb-12 text-center">Get In <span class="gradient-text">Touch</span></h2>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+          <!-- Contact Form -->
+          <div class="glass-card p-8 rounded-2xl border border-gray-800">
+            <h3 class="text-2xl font-bold mb-8">Send me a message</h3>
+            <form id="contactForm" class="space-y-6">
+              <div>
+                <label for="name" class="block mb-2 font-medium">Your Name</label>
+                <input type="text" id="name" class="w-full bg-dark-card border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-accent-blue transition" required>
+              </div>
+              <div>
+                <label for="email" class="block mb-2 font-medium">Email Address</label>
+                <input type="email" id="email" class="w-full bg-dark-card border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-accent-blue transition" required>
+              </div>
+              <div>
+                <label for="message" class="block mb-2 font-medium">Message</label>
+                <textarea id="message" rows="5" class="w-full bg-dark-card border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-accent-blue transition" required></textarea>
+              </div>
+              <button type="submit" class="btn-primary w-full py-4 rounded-lg font-semibold text-lg">Send Message</button>
+            </form>
+          </div>
+          <!-- Contact Info & Social -->
+          <div class="flex flex-col justify-center">
+            <h3 class="text-2xl font-bold mb-8">Contact Information</h3>
+            <p class="text-gray-300 mb-8">
+              Feel free to reach out if you're looking for a developer, have a question, or just want to connect.
+            </p>
+            <div class="space-y-6">
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-accent-purple/20 flex items-center justify-center">
+                  <i class="fas fa-envelope text-accent-purple text-xl"></i>
+                </div>
+                <div>
+                  <p class="font-bold">Email</p>
+                  <p class="text-gray-400">hello@YassaAyman.dev</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-accent-blue/20 flex items-center justify-center">
+                  <i class="fab fa-github text-accent-blue text-xl"></i>
+                </div>
+                <div>
+                  <p class="font-bold">GitHub</p>
+                  <p class="text-gray-400">github.com/YassaAyman</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-4">
+                <div class="w-12 h-12 rounded-full bg-accent-brown/20 flex items-center justify-center">
+                  <i class="fab fa-linkedin text-accent-brown text-xl"></i>
+                </div>
+                <div>
+                  <p class="font-bold">LinkedIn</p>
+                  <p class="text-gray-400">linkedin.com/in/YassaAyman</p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-12">
+              <h4 class="text-xl font-bold mb-6">Follow me on social media</h4>
+              <div class="flex gap-6">
+                <a href="#" class="w-14 h-14 rounded-full glass-card flex items-center justify-center text-2xl hover:text-accent-purple transition">
+                  <i class="fab fa-twitter"></i>
+                </a>
+                <a href="#" class="w-14 h-14 rounded-full glass-card flex items-center justify-center text-2xl hover:text-accent-blue transition">
+                  <i class="fab fa-github"></i>
+                </a>
+                <a href="#" class="w-14 h-14 rounded-full glass-card flex items-center justify-center text-2xl hover:text-accent-brown transition">
+                  <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="#" class="w-14 h-14 rounded-full glass-card flex items-center justify-center text-2xl hover:text-accent-purple transition">
+                  <i class="fab fa-codepen"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 border-t border-gray-800">
+      <div class="container mx-auto px-6 text-center">
+        <p class="text-gray-400">© 2025 Yassa Ayman. All rights reserved.</p>
+        <p class="text-gray-500 mt-2">Built with ❤️ and modern web technologies.</p>
+      </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+      // Console greeting
+      console.log('%c👋 Hello! Welcome to Mahmoud\'s portfolio.', 'font-size: 16px; color: #8b5cf6; font-weight: bold;');
+      console.log('%c🚀 Built with HTML, Tailwind CSS, and vanilla JavaScript.', 'color: #38bdf8;');
+      // Mobile menu toggle
+      const menuToggle = document.getElementById('menuToggle');
+      const mobileMenu = document.getElementById('mobileMenu');
+      
+      menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      // Close mobile menu when clicking a link
+      document.querySelectorAll('#mobileMenu a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+
+      // Back to top button
+      const backToTop = document.getElementById('backToTop');
+      
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 300) {
+          backToTop.classList.add('active');
+        } else {
+          backToTop.classList.remove('active');
+        }
+      });
+
+      backToTop.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+          const href = this.getAttribute('href');
+          if (href === '#') return;
+          
+          e.preventDefault();
+          const targetElement = document.querySelector(href);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: 'smooth'
+            });
+          }
+        });
+      });
+
+      // Form submission (demo)
+      const contactForm = document.getElementById('contactForm');
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        alert('Thank you for your message! This is a demo form — in a real site, your message would be sent.');
+        contactForm.reset();
+      });
+
+      // Skill card animations on scroll
+      const skillCards = document.querySelectorAll('.skill-card');
+      const observerOptions = {
+        threshold: 0.2,
+        rootMargin: '0px 0px -50px 0px'
+      };
+      
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-float');
+          }
+        });
+      }, observerOptions);
+
+      skillCards.forEach(card => {
+        observer.observe(card);
+      });
+    </script>
+  </body>
+</html>

@@ -6,7 +6,7 @@ A sleek, modern, and responsive portfolio website for a Frontend Developer, buil
 [Add your hosted link here, e.g., GitHub Pages or Vercel]
 
 ## 📸 Preview
-![Portfolio Preview](screenshot.png) *(Add a screenshot of your site here)*
+![Portfolio Preview](img/Yassa%20Ayman.jpeg)
 
 ## ✨ Features
 - **Modern UI/UX**: Dark theme with a clean, professional aesthetic.
